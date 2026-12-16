@@ -1,8 +1,5 @@
 # Agent Guide
 
-This file is the working agreement for humans and agents contributing to this
-repository.
-
 ## Source of Truth
 
 - `ROAD_TO_V1.md` is the active roadmap.
@@ -41,6 +38,17 @@ Do not use a `codex/` branch prefix.
 - Release Engineering: `.github/**`, `scripts/**`, release docs.
 - Security Gate: review across lanes; keep edits narrow unless assigned as
   integrator.
+
+## Goal and evidence
+
+- Define the intended behavior, affected lane, invariants and a check that proves
+  the result before changing code. For cross-boundary bugs, prefer a regression
+  at the Go/native boundary that exposed the failure.
+- Choose the smallest implementation that passes the check. If a local attempt
+  is blocked, try another in-scope check and report which native or release
+  evidence is still missing.
+- Use long-running work only for a checkable goal with an explicit scope, time
+  budget and stop condition. Keep improvements outside that goal separate.
 
 ## Required Validation
 
